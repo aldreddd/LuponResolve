@@ -23,6 +23,95 @@
         h1, h2, h3, h4, h5, h6 {
             font-family: "Questrial", "Segoe UI", system-ui, sans-serif !important;
         }
+
+        .workflow-view-hidden {
+            display: none !important;
+        }
+
+        .hearing-management {
+            margin-top: 0 !important;
+        }
+
+        /* Floating header bar matching Admin & Secretary Dashboards */
+        .workflow-main .workflow-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            width: 100%;
+            min-height: 88px;
+            margin-bottom: 28px;
+            padding: 20px 26px;
+
+            background: rgba(10, 26, 58, 0.94);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-bottom-color: rgba(224, 189, 106, 0.35);
+            border-radius: 16px;
+
+            box-shadow:
+                0 8px 30px rgba(7, 19, 41, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .workflow-main .workflow-header .eyebrow {
+            display: block;
+            margin: 0 0 4px;
+            color: #d9b75e;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .workflow-main .workflow-header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: clamp(23px, 2.5vw, 31px);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .workflow-main .workflow-header .subtitle {
+            margin: 6px 0 0;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 13px;
+        }
+
+        .workflow-main .workflow-header .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .workflow-main .workflow-header .back-link:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: #d9b75e;
+            color: #d9b75e;
+        }
+
+        @media (max-width: 760px) {
+            .workflow-main .workflow-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+                min-height: auto;
+                padding: 18px 20px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -40,7 +129,8 @@
 
             <nav>
                 <a href="secretary.html">Secretary Dashboard</a>
-                <a href="workflow.html" class="active">Case Workflow</a>
+                <a href="#case-workflow" id="navCaseWorkflow" class="active">Case Workflow</a>
+                <a href="#hearing-management" id="navHearingManagement">Hearing Management</a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -54,89 +144,97 @@
 
         <main class="workflow-main">
 
-            <header class="workflow-header">
-                <div>
-                    <p class="eyebrow">CASE MANAGEMENT</p>
-                    <h1>Case Workflow</h1>
-                    <p class="subtitle">
-                        Monitor case progress and record important updates.
-                    </p>
-                </div>
-                <a href="secretary.html" class="back-link">Back to Dashboard</a>
-            </header>
+            <!-- ======================================
+                 CASE WORKFLOW VIEW
+            ======================================= -->
+            <div id="caseWorkflowView">
 
-            <section class="workflow-notice">
-                <strong>Important:</strong>
-                These stages are for administrative tracking. They do not
-                determine legal eligibility or replace decisions by authorized
-                barangay personnel.
-            </section>
+                <header class="workflow-header">
+                    <div>
+                        <p class="eyebrow">CASE MANAGEMENT</p>
+                        <h1>Case Workflow</h1>
+                        <p class="subtitle">
+                            Monitor case progress and record important updates.
+                        </p>
+                    </div>
+                    <a href="secretary.html" class="back-link">← Back to Dashboard</a>
+                </header>
 
-            <section class="workflow-stats">
-                <article class="stat-card">
-                    <span>Total Cases</span>
-                    <strong id="workflowTotal">0</strong>
-                </article>
+                <section class="workflow-notice">
+                    <strong>Important:</strong>
+                    These stages are for administrative tracking. They do not
+                    determine legal eligibility or replace decisions by authorized
+                    barangay personnel.
+                </section>
 
-                <article class="stat-card">
-                    <span>In Progress</span>
-                    <strong id="workflowProgress">0</strong>
-                </article>
+                <section class="workflow-stats">
+                    <article class="stat-card">
+                        <span>Total Cases</span>
+                        <strong id="workflowTotal">0</strong>
+                    </article>
 
-                <article class="stat-card">
-                    <span>Resolved</span>
-                    <strong id="workflowResolved">0</strong>
-                </article>
-            </section>
+                    <article class="stat-card">
+                        <span>In Progress</span>
+                        <strong id="workflowProgress">0</strong>
+                    </article>
 
-            <section class="workflow-content">
+                    <article class="stat-card">
+                        <span>Resolved</span>
+                        <strong id="workflowResolved">0</strong>
+                    </article>
+                </section>
 
-                <div class="case-list-panel">
-                    <div class="panel-heading">
-                        <div>
-                            <h2>Cases</h2>
-                            <p>Select a complaint to manage its workflow.</p>
+                <section class="workflow-content">
+
+                    <div class="case-list-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Cases</h2>
+                                <p>Select a complaint to manage its workflow.</p>
+                            </div>
+                        </div>
+
+                        <div class="case-search">
+                            <input
+                                type="search"
+                                id="workflowSearch"
+                                placeholder="Search complainant or case ID..."
+                            >
+                        </div>
+
+                        <div id="workflowCaseList" class="workflow-case-list">
+                            <p class="empty-state">Loading cases...</p>
                         </div>
                     </div>
 
-                    <div class="case-search">
-                        <input
-                            type="search"
-                            id="workflowSearch"
-                            placeholder="Search complainant or case ID..."
-                        >
+                    <div class="case-detail-panel" id="workflowDetails">
+                        <div class="empty-state detail-empty">
+                            <div class="empty-icon">↗</div>
+                            <h3>No case selected</h3>
+                            <p>Select a case from the list to view its workflow.</p>
+                        </div>
                     </div>
 
-                    <div id="workflowCaseList" class="workflow-case-list">
-                        <p class="empty-state">Loading cases...</p>
-                    </div>
-                </div>
+                </section>
 
-                <div class="case-detail-panel" id="workflowDetails">
-                    <div class="empty-state detail-empty">
-                        <div class="empty-icon">↗</div>
-                        <h3>No case selected</h3>
-                        <p>Select a case from the list to view its workflow.</p>
-                    </div>
-                </div>
-
-            </section>
+            </div>
 
             <!-- ======================================
-                 HEARING MANAGEMENT
+                 HEARING MANAGEMENT VIEW
             ======================================= -->
 
-            <section class="hearing-management" id="hearingManagement">
+            <section class="hearing-management workflow-view-hidden" id="hearingManagement">
 
-                <div class="hearing-section-heading">
+                <header class="workflow-header">
                     <div>
                         <p class="eyebrow">HEARING COORDINATION</p>
-                        <h2>Hearing Management</h2>
+                        <h1>Hearing Management</h1>
                         <p class="subtitle">
                             Schedule, monitor, reschedule, and cancel case hearings.
                         </p>
                     </div>
-                </div>
+                    <a href="secretary.html" class="back-link">← Back to Dashboard</a>
+                </header>
 
                 <!-- SCHEDULE HEARING -->
 
@@ -265,6 +363,43 @@
 
         </main>
     </div>
+
+    <script>
+        (function () {
+            const navWorkflow = document.getElementById("navCaseWorkflow");
+            const navHearing = document.getElementById("navHearingManagement");
+            const workflowView = document.getElementById("caseWorkflowView");
+            const hearingView = document.getElementById("hearingManagement");
+
+            function switchView(view) {
+                const isHearing = view === "hearing";
+
+                workflowView.classList.toggle("workflow-view-hidden", isHearing);
+                hearingView.classList.toggle("workflow-view-hidden", !isHearing);
+
+                navWorkflow.classList.toggle("active", !isHearing);
+                navHearing.classList.toggle("active", isHearing);
+
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            navWorkflow.addEventListener("click", function (e) {
+                e.preventDefault();
+                history.replaceState(null, "", "#case-workflow");
+                switchView("workflow");
+            });
+
+            navHearing.addEventListener("click", function (e) {
+                e.preventDefault();
+                history.replaceState(null, "", "#hearing-management");
+                switchView("hearing");
+            });
+
+            if (window.location.hash === "#hearing-management") {
+                switchView("hearing");
+            }
+        })();
+    </script>
     <script src="js/config.js"></script>
     <script src="js/auth-guard.js"></script>
     <script src="js/workflow.js"></script>

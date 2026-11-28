@@ -34,17 +34,15 @@
 
 <body class="track-case-page">
 
-    <header class="tracking-header">
-        <div class="header-inner">
-            <a href="index.html" class="brand">
-                <span class="brand-mark">LR</span>
-                <span>LuponResolve</span>
-            </a>
+    <header class="tracking-header" id="trackingHeader">
+        <a href="index.html" class="brand" aria-label="LuponResolve home">
+            <span class="brand-mark">LR</span>
+            <span class="brand-name">LuponResolve</span>
+        </a>
 
-            <a href="index.html" class="back-link">
-                ← Back to Home
-            </a>
-        </div>
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
     </header>
 
     <main class="tracking-main">
@@ -212,6 +210,15 @@
             &copy; 2026 LuponResolve. Compliant with RA 7160 &amp; RA 10173.
         </p>
     </footer>
+
+    <script>
+        window.addEventListener("scroll", () => {
+            const header = document.getElementById("trackingHeader");
+            if (header) {
+                header.classList.toggle("scrolled", window.scrollY > 18);
+            }
+        }, { passive: true });
+    </script>
 
 </body>
 </html>

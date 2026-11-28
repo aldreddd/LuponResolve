@@ -1,4 +1,3 @@
-
 /* =========================================================
    LUPONRESOLVE — ADMINISTRATOR DASHBOARD
    Institutional Navy / Blue / Gold Design System
@@ -6,7 +5,7 @@
 ========================================================= */
 
 /* =========================================================
-   1. DESIGN TOKENS
+1. DESIGN TOKENS
 ========================================================= */
 
 :root {
@@ -61,7 +60,7 @@
 }
 
 /* =========================================================
-   2. DARK THEME
+2. DARK THEME
    Supports data-theme="dark" on html or body.
 ========================================================= */
 
@@ -108,7 +107,7 @@
 }
 
 /* =========================================================
-   3. GLOBAL FOUNDATION
+3. GLOBAL FOUNDATION
 ========================================================= */
 
 * {
@@ -125,7 +124,7 @@ body {
     min-height: 100vh;
     background: var(--admin-background);
     color: var(--admin-text);
-    font-family: "Public Sans", Arial, sans-serif;
+    font-family: "Questrial", "Segoe UI", system-ui, sans-serif;
     font-size: 14px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -165,7 +164,7 @@ img {
 }
 
 /* =========================================================
-   4. MAIN ADMIN LAYOUT
+4. MAIN ADMIN LAYOUT
 ========================================================= */
 
 .admin-layout {
@@ -197,11 +196,11 @@ img {
     min-width: 0;
     width: calc(100% - var(--admin-sidebar-width));
     margin-left: var(--admin-sidebar-width);
-    padding: 0 34px 28px;
+    padding: 20px 34px 28px;
 }
 
 /* =========================================================
-   5. SIDEBAR BRAND
+5. SIDEBAR BRAND
 ========================================================= */
 
 .sidebar-brand {
@@ -231,7 +230,7 @@ img {
 .sidebar-brand h3 {
     margin: 0;
     color: #ffffff;
-    font-family: "Source Serif 4", Georgia, serif;
+    font-family: "Questrial", "Segoe UI", system-ui, sans-serif;
     font-size: 20px;
     font-weight: 700;
     line-height: 1.2;
@@ -246,7 +245,7 @@ img {
 }
 
 /* =========================================================
-   6. SIDEBAR NAVIGATION
+6. SIDEBAR NAVIGATION
 ========================================================= */
 
 .sidebar-section-label {
@@ -316,7 +315,7 @@ img {
 }
 
 /* =========================================================
-   7. SIDEBAR PROFILE AND LOGOUT
+7. SIDEBAR PROFILE AND LOGOUT
 ========================================================= */
 
 .sidebar-bottom {
@@ -335,8 +334,7 @@ img {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.profile-avatar,
-.header-avatar {
+.profile-avatar {
     display: grid;
     flex-shrink: 0;
     place-items: center;
@@ -393,7 +391,7 @@ img {
 }
 
 /* =========================================================
-   8. ADMIN HEADER
+8. ADMIN HEADER (FLOATING GLASS BANNER ALIGNED WITH CONTENT)
 ========================================================= */
 
 .admin-header {
@@ -401,29 +399,37 @@ img {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    width: 100%;
     min-height: var(--admin-header-height);
-    margin-bottom: 30px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--admin-border);
+    margin-bottom: 28px;
+    padding: 20px 26px;
+
+    background: rgba(10, 26, 58, 0.94);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom-color: rgba(224, 189, 106, 0.35);
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 30px rgba(7, 19, 41, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .admin-header h1 {
     margin: 0;
-    color: var(--admin-navy);
-    font-family: "Source Serif 4", Georgia, serif;
+    color: #ffffff;
+    font-family: "Questrial", "Segoe UI", system-ui, sans-serif;
     font-size: clamp(23px, 2.5vw, 31px);
     font-weight: 700;
     line-height: 1.25;
 }
 
-[data-theme="dark"] .admin-header h1 {
-    color: var(--admin-text);
-}
-
 .header-eyebrow {
     display: block;
-    margin-bottom: 4px;
-    color: var(--admin-primary);
+    margin: 0 0 4px;
+    color: var(--admin-gold);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -432,7 +438,7 @@ img {
 
 .header-description {
     margin: 6px 0 0;
-    color: var(--admin-text-secondary);
+    color: rgba(255, 255, 255, 0.78);
     font-size: 13px;
 }
 
@@ -448,10 +454,10 @@ img {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
-    color: var(--admin-success);
-    background: var(--admin-success-bg);
-    border: 1px solid transparent;
+    padding: 8px 14px;
+    color: #a7f3d0;
+    background: rgba(22, 132, 91, 0.25);
+    border: 1px solid rgba(167, 243, 208, 0.28);
     border-radius: 30px;
     font-size: 11px;
     font-weight: 700;
@@ -461,12 +467,12 @@ img {
 .status-indicator {
     width: 7px;
     height: 7px;
-    background: currentColor;
+    background: #34d399;
     border-radius: 50%;
 }
 
 /* =========================================================
-   9. DASHBOARD SECTIONS
+9. DASHBOARD SECTIONS
 ========================================================= */
 
 .dashboard-section {
@@ -526,7 +532,7 @@ img {
 }
 
 /* =========================================================
-   10. STATISTICS CARDS
+10. STATISTICS CARDS
 ========================================================= */
 
 .statistics-grid {
@@ -625,7 +631,7 @@ img {
 }
 
 /* =========================================================
-   11. STAFF CARDS
+11. STAFF CARDS
 ========================================================= */
 
 .staff-grid {
@@ -681,7 +687,7 @@ img {
 }
 
 /* =========================================================
-   12. DISTRIBUTION
+12. DISTRIBUTION
 ========================================================= */
 
 .distribution-grid {
@@ -714,7 +720,7 @@ img {
 }
 
 /* =========================================================
-   13. PLACEHOLDER PANELS
+13. PLACEHOLDER PANELS
 ========================================================= */
 
 .placeholder-panel {
@@ -756,7 +762,7 @@ img {
 }
 
 /* =========================================================
-   14. TABLES
+14. TABLES
 ========================================================= */
 
 .table-container {
@@ -826,7 +832,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   15. STATUS BADGES
+15. STATUS BADGES
 ========================================================= */
 
 .status-badge,
@@ -882,7 +888,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   16. SYSTEM INFORMATION
+16. SYSTEM INFORMATION
 ========================================================= */
 
 .system-info-grid {
@@ -914,7 +920,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   17. DASHBOARD MESSAGES AND FOOTER
+17. DASHBOARD MESSAGES AND FOOTER
 ========================================================= */
 
 .dashboard-message {
@@ -990,7 +996,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   18. USER MANAGEMENT
+18. USER MANAGEMENT
 ========================================================= */
 
 #createUserPanel,
@@ -1147,7 +1153,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   19. CASE OVERSIGHT
+19. CASE OVERSIGHT
 ========================================================= */
 
 .case-oversight-summary {
@@ -1332,7 +1338,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   20. FOCUS ACCESSIBILITY
+20. FOCUS ACCESSIBILITY
 ========================================================= */
 
 :focus-visible {
@@ -1345,7 +1351,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   21. RESPONSIVE — TABLETS
+21. RESPONSIVE — TABLETS
 ========================================================= */
 
 @media (max-width: 1100px) {
@@ -1376,9 +1382,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   22. RESPONSIVE — MOBILE NAVIGATION
-   No JavaScript or new HTML elements required.
-   Sidebar becomes a compact top navigation area.
+22. RESPONSIVE — MOBILE NAVIGATION
 ========================================================= */
 
 @media (max-width: 760px) {
@@ -1490,7 +1494,7 @@ tbody tr:hover {
     .admin-main {
         width: 100%;
         margin-left: 0;
-        padding: 0 18px 24px;
+        padding: 16px 18px 24px;
     }
 
     .admin-header {
@@ -1499,7 +1503,7 @@ tbody tr:hover {
         gap: 12px;
         min-height: auto;
         margin-bottom: 23px;
-        padding: 21px 0;
+        padding: 18px 20px;
     }
 
     .header-actions {
@@ -1554,7 +1558,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   23. RESPONSIVE — SMALL PHONES
+23. RESPONSIVE — SMALL PHONES
 ========================================================= */
 
 @media (max-width: 480px) {
@@ -1709,7 +1713,7 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   24. EXTRA SMALL PHONES
+24. EXTRA SMALL PHONES
 ========================================================= */
 
 @media (max-width: 360px) {
@@ -1743,11 +1747,6 @@ tbody tr:hover {
 }
 
 /* =========================================================
-   25. REDUCED MOTION
-========================================================= */
-
-
-/* =========================================================
    FIX: HIDDEN ELEMENTS
    Preserve the visibility behavior used by admin.js
 ========================================================= */
@@ -1756,9 +1755,8 @@ tbody tr:hover {
     display: none !important;
 }
 
-
 /* =========================================================
-   26. RESPONSIVE & ACCESSIBILITY REFINEMENTS
+26. RESPONSIVE & ACCESSIBILITY REFINEMENTS
    Additive overrides: existing admin.js selectors are preserved.
 ========================================================= */
 
@@ -1787,22 +1785,21 @@ body {
     gap: 8px;
     min-height: 42px;
     padding: 9px 13px;
-    color: var(--admin-text);
-    background: var(--admin-surface);
-    border: 1px solid var(--admin-border);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
-    box-shadow: var(--admin-shadow-sm);
 }
 
 .mobile-menu-toggle:hover {
-    border-color: var(--admin-primary);
-    color: var(--admin-primary);
+    border-color: var(--admin-gold);
+    color: var(--admin-gold);
 }
 
 .mobile-menu-toggle:focus-visible {
-    outline: 3px solid var(--admin-primary);
+    outline: 3px solid var(--admin-gold);
     outline-offset: 3px;
 }
 
@@ -1855,19 +1852,10 @@ table {
     }
 
     .admin-header {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        align-items: center;
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
         gap: 12px;
-    }
-
-    .admin-header .header-title-group {
-        grid-column: 1 / -1;
-        grid-row: 2;
-    }
-
-    .admin-header .header-actions {
-        grid-column: 1 / -1;
     }
 
     .admin-sidebar {
@@ -1876,7 +1864,7 @@ table {
         z-index: 1001;
         display: flex;
         flex-direction: column;
-        width: min( min(86vw, 320px), 100%);
+        width: min(min(86vw, 320px), 100%);
         height: 100dvh;
         max-height: 100dvh;
         padding: 20px 16px;
@@ -1958,12 +1946,7 @@ table {
     .admin-main {
         width: 100%;
         margin: 0;
-        padding: 0 18px 24px;
-    }
-
-    .admin-header {
-        align-items: flex-start;
-        flex-direction: column;
+        padding: 16px 18px 24px;
     }
 
     .section-heading {
@@ -2046,7 +2029,7 @@ table {
     }
 
     .admin-header {
-        padding-top: 14px;
+        padding: 16px;
     }
 
     .mobile-menu-toggle {
@@ -2136,6 +2119,7 @@ table {
         }
     }
 }
+
 /* ======================================
    ADMIN DASHBOARD PAGE SWITCHING
 ====================================== */
