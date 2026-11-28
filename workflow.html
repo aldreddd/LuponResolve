@@ -15,6 +15,12 @@
     <link rel="stylesheet" href="css/design-system.css">
     <link rel="stylesheet" href="css/workflow.css">
     <style>
+        html,
+        body,
+        .workflow-main {
+            overflow-anchor: none;
+        }
+
         body,
         button,
         input,
@@ -30,9 +36,246 @@
 
         .hearing-management {
             margin-top: 0 !important;
+            scroll-margin-top: 200px;
         }
 
-        /* Floating header bar matching Admin & Secretary Dashboards */
+        /* ==========================================================
+           SIDEBAR — MATCHING ADMIN & SECRETARY DASHBOARD THEME
+        ========================================================== */
+        .workflow-sidebar {
+            position: fixed !important;
+            inset: 0 auto 0 0 !important;
+            z-index: 100 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            width: 264px !important;
+            height: 100vh !important;
+            padding: 24px 18px 18px !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            background: #0a1a3a !important;
+            color: #ffffff !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+        }
+
+        .workflow-sidebar .brand {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            min-height: 58px !important;
+            margin-bottom: 36px !important;
+            padding: 4px 8px !important;
+            border-bottom: none !important;
+        }
+
+        .workflow-sidebar .brand-icon {
+            display: grid !important;
+            flex-shrink: 0 !important;
+            place-items: center !important;
+            width: 43px !important;
+            height: 43px !important;
+            color: #0a1a3a !important;
+            background: #d9b75e !important;
+            border-radius: 12px !important;
+            font-size: 19px !important;
+            font-weight: 800 !important;
+            box-shadow: none !important;
+        }
+
+        .workflow-sidebar .brand h2 {
+            margin: 0 !important;
+            color: #ffffff !important;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+        }
+
+        .workflow-sidebar .brand p,
+        .workflow-sidebar .brand span {
+            margin: 2px 0 0 !important;
+            color: #aebbd1 !important;
+            font-size: 10px !important;
+            letter-spacing: 1.2px !important;
+            text-transform: uppercase !important;
+        }
+
+        .workflow-sidebar .sidebar-heading {
+            margin: 0 10px 12px !important;
+            color: #8191ac !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1.4px !important;
+            text-transform: uppercase !important;
+        }
+
+        .workflow-sidebar nav {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 5px !important;
+            padding: 0 !important;
+        }
+
+        .workflow-sidebar nav a {
+            position: relative !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            min-height: 45px !important;
+            margin: 0 !important;
+            padding: 11px 13px !important;
+            color: #bdc8d9 !important;
+            background: transparent !important;
+            border: 1px solid transparent !important;
+            border-radius: 10px !important;
+            text-decoration: none !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            transition:
+                color 180ms ease,
+                background 180ms ease,
+                border-color 180ms ease !important;
+        }
+
+        .workflow-sidebar nav a .nav-icon {
+            display: grid !important;
+            flex-shrink: 0 !important;
+            place-items: center !important;
+            width: 21px !important;
+            height: 21px !important;
+            color: inherit !important;
+            font-size: 17px !important;
+        }
+
+        .workflow-sidebar nav a:hover {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .workflow-sidebar nav a.active {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.12) !important;
+            border-color: rgba(217, 183, 94, 0.25) !important;
+            font-weight: 700 !important;
+        }
+
+        .workflow-sidebar nav a.active::before {
+            position: absolute !important;
+            top: 10px !important;
+            bottom: 10px !important;
+            left: -1px !important;
+            width: 3px !important;
+            background: #d9b75e !important;
+            border-radius: 0 4px 4px 0 !important;
+            content: "" !important;
+        }
+
+        .workflow-sidebar nav a:focus-visible {
+            outline: 2px solid #d9b75e !important;
+            outline-offset: 2px !important;
+        }
+
+        .workflow-sidebar .sidebar-footer-wrap {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+            margin-top: auto !important;
+            padding-top: 24px !important;
+        }
+
+        .workflow-sidebar .sidebar-bottom {
+            display: flex !important;
+            align-items: center !important;
+            gap: 11px !important;
+            margin: 0 !important;
+            padding: 13px 10px !important;
+            background: transparent !important;
+            border: none !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 0 !important;
+        }
+
+        .workflow-sidebar .sidebar-avatar {
+            display: grid !important;
+            flex-shrink: 0 !important;
+            place-items: center !important;
+            width: 38px !important;
+            height: 38px !important;
+            color: #0a1a3a !important;
+            background: #d9b75e !important;
+            border-radius: 50% !important;
+            font-size: 13px !important;
+            font-weight: 800 !important;
+        }
+
+        .workflow-sidebar .profile-details {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .workflow-sidebar .sidebar-bottom p,
+        .workflow-sidebar .sidebar-bottom strong {
+            display: block !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+            color: #ffffff !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+        }
+
+        .workflow-sidebar .sidebar-bottom small {
+            display: block !important;
+            color: #aebbd1 !important;
+            font-size: 11px !important;
+        }
+
+        .workflow-sidebar .logout-button {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 9px !important;
+            width: 100% !important;
+            min-height: 42px !important;
+            margin: 0 !important;
+            padding: 10px 14px !important;
+            color: #f4c5c5 !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 9px !important;
+            font-family: inherit !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: 180ms ease !important;
+        }
+
+        .workflow-sidebar .logout-button:hover {
+            color: #ffffff !important;
+            background: rgba(194, 65, 65, 0.25) !important;
+            border-color: rgba(255, 130, 130, 0.3) !important;
+        }
+
+        .workflow-sidebar .logout-button:active {
+            transform: translateY(1px);
+        }
+
+        .workflow-sidebar .logout-button:focus-visible {
+            outline: 2px solid #e0bd6a !important;
+            outline-offset: 2px !important;
+        }
+
+        /* ==========================================================
+           MAIN CONTENT OFFSET + FLOATING HEADER BAR
+        ========================================================== */
+        .workflow-main {
+            margin-left: 264px !important;
+            width: calc(100% - 264px) !important;
+            padding: 20px 34px 28px !important;
+        }
+
         .workflow-main .workflow-header {
             display: flex;
             align-items: center;
@@ -103,7 +346,123 @@
             color: #d9b75e;
         }
 
+        @media (max-width: 1100px) {
+            .workflow-sidebar {
+                width: 230px !important;
+            }
+
+            .workflow-main {
+                margin-left: 230px !important;
+                width: calc(100% - 230px) !important;
+                padding-left: 23px !important;
+                padding-right: 23px !important;
+            }
+        }
+
         @media (max-width: 760px) {
+            .workflow-sidebar {
+                position: relative !important;
+                inset: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                padding: 13px 15px !important;
+                overflow: visible !important;
+                border-right: none !important;
+                border-bottom: 3px solid #d9b75e !important;
+            }
+
+            .workflow-sidebar .brand {
+                min-height: 45px !important;
+                margin-bottom: 13px !important;
+                padding: 0 3px !important;
+            }
+
+            .workflow-sidebar .brand-icon {
+                width: 37px !important;
+                height: 37px !important;
+                border-radius: 10px !important;
+                font-size: 16px !important;
+            }
+
+            .workflow-sidebar .brand h2 {
+                font-size: 17px !important;
+            }
+
+            .workflow-sidebar .sidebar-heading {
+                margin: 0 3px 8px !important;
+                font-size: 9px !important;
+            }
+
+            .workflow-sidebar nav {
+                flex-direction: row !important;
+                gap: 7px !important;
+                padding: 0 0 9px !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                scrollbar-width: thin;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .workflow-sidebar nav a {
+                flex: 0 0 auto !important;
+                min-height: 39px !important;
+                padding: 9px 12px !important;
+                border-radius: 8px !important;
+                font-size: 11px !important;
+                white-space: nowrap !important;
+            }
+
+            .workflow-sidebar nav a.active::before {
+                top: auto !important;
+                right: 10px !important;
+                bottom: -1px !important;
+                left: 10px !important;
+                width: auto !important;
+                height: 3px !important;
+                border-radius: 4px 4px 0 0 !important;
+            }
+
+            .workflow-sidebar nav a .nav-icon {
+                width: 17px !important;
+                height: 17px !important;
+                font-size: 14px !important;
+            }
+
+            .workflow-sidebar .sidebar-footer-wrap {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 10px !important;
+                margin-top: 8px !important;
+                padding-top: 10px !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+            }
+
+            .workflow-sidebar .sidebar-bottom {
+                flex: 1 !important;
+                min-width: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            .workflow-sidebar .sidebar-avatar {
+                width: 32px !important;
+                height: 32px !important;
+            }
+
+            .workflow-sidebar .logout-button {
+                width: auto !important;
+                min-height: 36px !important;
+                padding: 8px 12px !important;
+                font-size: 11px !important;
+            }
+
+            .workflow-main {
+                width: 100% !important;
+                margin-left: 0 !important;
+                padding: 16px 18px 24px !important;
+            }
+
             .workflow-main .workflow-header {
                 align-items: flex-start;
                 flex-direction: column;
@@ -123,23 +482,39 @@
                 <div class="brand-icon">LR</div>
                 <div>
                     <h2>LuponResolve</h2>
-                    <p>Case Management</p>
+                    <p>CASE MANAGEMENT</p>
                 </div>
             </div>
 
+            <div class="sidebar-heading">WORKSPACE</div>
+
             <nav>
-                <a href="secretary.html">Secretary Dashboard</a>
-                <a href="#case-workflow" id="navCaseWorkflow" class="active">Case Workflow</a>
-                <a href="#hearing-management" id="navHearingManagement">Hearing Management</a>
+                <a href="secretary.html">
+                    <span class="nav-icon">⌂</span>
+                    Secretary Dashboard
+                </a>
+                <a href="#case-workflow" id="navCaseWorkflow" class="active">
+                    <span class="nav-icon">↗</span>
+                    Case Workflow
+                </a>
+                <a href="#hearing-management" id="navHearingManagement">
+                    <span class="nav-icon">◷</span>
+                    Hearing Management
+                </a>
             </nav>
 
-            <div class="sidebar-bottom">
-                <p>Administrative workspace</p>
-                <small>Prototype version</small>
+            <div class="sidebar-footer-wrap">
+                <div class="sidebar-bottom">
+                    <div class="sidebar-avatar">S</div>
+                    <div class="profile-details">
+                        <p>Administrative workspace</p>
+                        <small>Prototype version</small>
+                    </div>
+                </div>
+                <button type="button" class="logout-button" id="logoutButton">
+                    ↪ Log Out
+                </button>
             </div>
-            <button type="button" class="logout-button" id="logoutButton">
-                ↪ Log Out
-            </button>
         </aside>
 
         <main class="workflow-main">
