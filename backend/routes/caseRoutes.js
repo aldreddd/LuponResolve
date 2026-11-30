@@ -98,7 +98,19 @@ function hashTrackingCode(code) {
 }
 // Safely convert JSON text into a JavaScript value.
 function parseJSON(value, fallback = []) {
-    if (!value) return fallback;
+    if (value === null || value === undefined) {
+        return fallback;
+    }
+
+    // PostgreSQL JSON/JSONB values may already be parsed
+    // into JavaScript objects or arrays by the pg driver.
+    if (typeof value === "object") {
+        return value;
+    }
+
+    if (typeof value !== "string") {
+        return fallback;
+    }
 
     try {
         return JSON.parse(value);
@@ -107,6 +119,36 @@ function parseJSON(value, fallback = []) {
     }
 }
 
+function getStatusForStage(stage) {
+    const statusByStage = {
+        "For Lupon Assessment": "Ready for Lupon Assessment",
+        "Mediation": "Under Review",
+        "Conciliation": "Under Review",
+        "Arbitration": "Under Review",
+        "Resolved": "Resolved",
+        "Certificate to File Action": "Certificate to File Action",
+        "Closed": "Closed"
+    };
+
+    return statusByStage[stage] || null;
+}
+
+// Automatically synchronize administrative status
+// whenever a case progresses through its workflow.
+function getAdministrativeStatusFromStage(stage) {
+    const statusMap = {
+        "Secretary Review": "Under Review",
+        "For Lupon Assessment": "Ready for Lupon Assessment",
+        "Mediation": "Under Review",
+        "Conciliation": "Under Review",
+        "Arbitration": "Under Review",
+        "Resolved": "Resolved",
+        "Certificate to File Action": "Certificate to File Action",
+        "Closed": "Closed"
+    };
+
+    return statusMap[stage] || "Under Review";
+}
 
 // Convert a database row into a clean case object.
 function formatCase(row) {
@@ -1132,49 +1174,108 @@ router.patch(
                 );
 
                 if (lookup.rows.length === 0) {
-                    return false;
+                    return { notFound: true };
                 }
 
                 const existingCase = lookup.rows[0];
+
+                const currentStage = existingCase.case_stage;
+
+                // Secretary status management is only allowed
+                // during the initial review phase.
+                if (
+                    currentStage !== "Secretary Review" &&
+                    currentStage !== "For Lupon Assessment"
+                ) {
+                    return {
+                        invalidStage: true,
+                        currentStage
+                    };
+                }
+
+                // Prevent reverting a case that has already been
+                // accepted for Lupon assessment.
+                if (
+                    currentStage === "For Lupon Assessment" &&
+                    status !== "Ready for Lupon Assessment"
+                ) {
+                    return {
+                        invalidStage: true,
+                        currentStage
+                    };
+                }
+
+                // Automatically synchronize the procedural stage
+                // when the secretary marks the case as ready.
+                const newStage =
+                    status === "Ready for Lupon Assessment"
+                        ? "For Lupon Assessment"
+                        : currentStage;
+
                 const history = parseJSON(existingCase.case_history);
 
                 history.push({
                     action: "Administrative status updated",
                     previousStatus: existingCase.status,
                     newStatus: status,
+                    previousStage: currentStage,
+                    newStage: newStage,
                     notes: secretaryNotes || "",
                     updatedBy: req.session.user.fullName,
                     updatedAt: new Date().toISOString()
                 });
 
+                // Record the procedural stage transition as well.
+                if (currentStage !== newStage) {
+                    history.push({
+                        action: "Case workflow stage updated",
+                        previousStage: currentStage,
+                        newStage: newStage,
+                        updatedBy: req.session.user.fullName,
+                        updatedAt: new Date().toISOString(),
+                        notes: "Case marked Ready for Lupon Assessment."
+                    });
+                }
+
                 await client.query(
                     `UPDATE cases
                      SET status = $1,
-                         secretary_notes = $2,
-                         case_history = $3,
+                         case_stage = $2,
+                         secretary_notes = $3,
+                         case_history = $4,
                          updated_at = CURRENT_TIMESTAMP
-                     WHERE id = $4`,
+                     WHERE id = $5`,
                     [
                         status,
+                        newStage,
                         secretaryNotes || existingCase.secretary_notes || "",
                         JSON.stringify(history),
                         caseId
                     ]
                 );
 
-                return true;
+                return {
+                    success: true
+                };
             });
 
-            if (!updated) {
+            if (updated.notFound) {
                 return res.status(404).json({
                     success: false,
                     message: "Case not found."
                 });
             }
 
+            if (updated.invalidStage) {
+                return res.status(400).json({
+                    success: false,
+                    message: `Administrative status cannot be changed at the current workflow stage: ${updated.currentStage}.`
+                });
+            }
+
             res.json({
                 success: true,
-                message: "Case status updated successfully."
+                message: "Case status and workflow stage updated successfully."
             });
 
         } catch (error) {
@@ -1339,6 +1440,9 @@ router.patch(
                 const history = parseJSON(existingCase.case_history);
                 const recordedAt = new Date().toISOString();
 
+                const newAdministrativeStatus =
+                    getStatusForStage(caseStage) || existingCase.status;
+
                 history.push({
                     action: "Workflow stage updated",
                     previousStage,
@@ -1348,23 +1452,36 @@ router.patch(
                     updatedBy: req.session.user.fullName
                 });
 
+                if (existingCase.status !== newAdministrativeStatus) {
+                    history.push({
+                        action: "Administrative status synchronized",
+                        previousStatus: existingCase.status,
+                        newStatus: newAdministrativeStatus,
+                        updatedAt: recordedAt,
+                        updatedBy: req.session.user.fullName
+                    });
+                }
+
                 await client.query(
                     `UPDATE cases
-                     SET case_stage = $1,
-                         arbitration_applicable = $2,
-                         case_history = $3,
-                         updated_at = CURRENT_TIMESTAMP
-                     WHERE id = $4`,
+                    SET case_stage = $1,
+                        arbitration_applicable = $2,
+                        case_history = $3,
+                        status = $4,
+                        updated_at = NOW()
+                    WHERE id = $5`,
                     [
                         caseStage,
-                        arbitrationApplicable ? 1 : 0,
+                        arbitrationApplicable,
                         JSON.stringify(history),
+                        newAdministrativeStatus,
                         caseId
                     ]
                 );
 
                 return {
                     caseStage,
+                    status: newAdministrativeStatus,
                     arbitrationApplicable,
                     history
                 };
@@ -1388,6 +1505,7 @@ router.patch(
                 success: true,
                 message: "Workflow updated successfully.",
                 caseStage: result.caseStage,
+                status: result.status,
                 arbitrationApplicable: result.arbitrationApplicable,
                 history: result.history
             });
@@ -1496,16 +1614,27 @@ router.patch(
                     recordedAt
                 });
 
+                if (existingCase.status !== "Resolved") {
+                    history.push({
+                        action: "Administrative status synchronized",
+                        previousStatus: existingCase.status,
+                        newStatus: "Resolved",
+                        updatedAt: recordedAt,
+                        updatedBy: req.session.user.fullName
+                    });
+                }
+
                 await client.query(
                     `UPDATE cases
-                     SET case_stage = 'Resolved',
-                         resolution_outcome = $1,
-                         resolution_notes = $2,
-                         resolved_at = CURRENT_TIMESTAMP,
-                         resolved_by = $3,
-                         case_history = $4,
-                         updated_at = CURRENT_TIMESTAMP
-                     WHERE id = $5`,
+                    SET case_stage = 'Resolved',
+                        status = 'Resolved',
+                        resolution_outcome = $1,
+                        resolution_notes = $2,
+                        resolved_at = CURRENT_TIMESTAMP,
+                        resolved_by = $3,
+                        case_history = $4,
+                        updated_at = CURRENT_TIMESTAMP
+                    WHERE id = $5`,
                     [
                         cleanOutcome,
                         cleanNotes,
@@ -1514,7 +1643,6 @@ router.patch(
                         caseId
                     ]
                 );
-
                 return { success: true };
             });
 
@@ -1635,15 +1763,26 @@ router.patch(
                     closedAt: recordedAt
                 });
 
+                if (existingCase.status !== "Closed") {
+                    history.push({
+                        action: "Administrative status synchronized",
+                        previousStatus: existingCase.status,
+                        newStatus: "Closed",
+                        updatedAt: recordedAt,
+                        updatedBy: req.session.user.fullName
+                    });
+                }
+
                 await client.query(
                     `UPDATE cases
-                     SET case_stage = 'Closed',
-                         closure_notes = $1,
-                         closed_at = CURRENT_TIMESTAMP,
-                         closed_by = $2,
-                         case_history = $3,
-                         updated_at = CURRENT_TIMESTAMP
-                     WHERE id = $4`,
+                    SET case_stage = 'Closed',
+                        status = 'Closed',
+                        closure_notes = $1,
+                        closed_at = CURRENT_TIMESTAMP,
+                        closed_by = $2,
+                        case_history = $3,
+                        updated_at = CURRENT_TIMESTAMP
+                    WHERE id = $4`,
                     [
                         cleanNotes,
                         req.session.user.id,
@@ -1888,15 +2027,40 @@ router.post(
 
                 const existingCase = lookup.rows[0];
 
+                const currentStage =
+                    existingCase.case_stage || "Secretary Review";
+
+                // Prevent proceedings before the case is ready.
+                const permittedProceedings = {
+                    "For Lupon Assessment": [
+                        "Mediation",
+                        "Conciliation",
+                        "Arbitration"
+                    ],
+
+                    "Mediation": [
+                        "Mediation",
+                        "Conciliation"
+                    ],
+
+                    "Conciliation": [
+                        "Conciliation",
+                        "Arbitration"
+                    ],
+
+                    "Arbitration": [
+                        "Arbitration"
+                    ]
+                };
+
                 if (
-                    [
-                        "Resolved",
-                        "Certificate to File Action",
-                        "Closed"
-                    ].includes(existingCase.case_stage)
+                    !permittedProceedings[currentStage] ||
+                    !permittedProceedings[currentStage].includes(proceedingType)
                 ) {
                     return {
-                        error: "No additional proceedings can be recorded because this case has reached a terminal stage."
+                        invalidTransition: true,
+                        currentStage,
+                        proceedingType
                     };
                 }
 
@@ -1939,35 +2103,52 @@ router.post(
                     recordedAt
                 });
 
-                let nextStage =
-                    existingCase.case_stage || "Secretary Review";
+                const nextStage = proceedingType;
 
-                if (proceedingType === "Mediation") {
-                    nextStage = "Mediation";
-                } else if (proceedingType === "Conciliation") {
-                    nextStage = "Conciliation";
-                } else if (proceedingType === "Arbitration") {
-                    nextStage = "Arbitration";
+                const newAdministrativeStatus =
+                    getAdministrativeStatusFromStage(nextStage);
+
+                if (existingCase.case_stage !== nextStage) {
+                    history.push({
+                        action: "Workflow stage updated",
+                        previousStage: currentStage,
+                        newStage: nextStage,
+                        updatedAt: recordedAt,
+                        updatedBy: req.session.user.fullName
+                    });
+                }
+
+                if (existingCase.status !== newAdministrativeStatus) {
+                    history.push({
+                        action: "Administrative status synchronized",
+                        previousStatus: existingCase.status,
+                        newStatus: newAdministrativeStatus,
+                        updatedAt: recordedAt,
+                        updatedBy: req.session.user.fullName
+                    });
                 }
 
                 await client.query(
                     `UPDATE cases
-                     SET case_proceedings = $1,
-                         case_history = $2,
-                         case_stage = $3,
-                         updated_at = CURRENT_TIMESTAMP
-                     WHERE id = $4`,
+                    SET case_stage = $1,
+                        status = $2,
+                        case_proceedings = $3,
+                        case_history = $4,
+                        updated_at = CURRENT_TIMESTAMP
+                    WHERE id = $5`,
                     [
+                        nextStage,
+                        newAdministrativeStatus,
                         JSON.stringify(proceedings),
                         JSON.stringify(history),
-                        nextStage,
                         caseId
                     ]
                 );
 
                 return {
                     proceeding: newProceeding,
-                    caseStage: nextStage
+                    caseStage: nextStage,
+                    status: newAdministrativeStatus
                 };
             });
 
@@ -1978,6 +2159,13 @@ router.post(
                 });
             }
 
+            if (result.invalidTransition) {
+                return res.status(400).json({
+                    success: false,
+                    message: `Cannot record ${result.proceedingType} proceedings while the case is at ${result.currentStage}.`
+                });
+            }
+
             if (result.forbidden) {
                 return res.status(403).json({
                     success: false,
@@ -1985,18 +2173,12 @@ router.post(
                 });
             }
 
-            if (result.error) {
-                return res.status(400).json({
-                    success: false,
-                    message: result.error
-                });
-            }
-
             res.status(201).json({
                 success: true,
                 message: "Proceeding recorded successfully.",
                 proceeding: result.proceeding,
-                caseStage: result.caseStage
+                caseStage: result.caseStage,
+                status: result.status
             });
 
         } catch (error) {

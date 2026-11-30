@@ -566,38 +566,186 @@ function renderCaseDetails(caseItem) {
     }).join("");
 
     
+
+
 const historyHTML = history.length > 0
-    ? history.map(entry => `
-        <div class="history-item">
-            <strong>
-                ${escapeHTML(
-                    entry.stage ||
+    ? (() => {
+        const groupedHistory = new Map();
+
+        history.forEach((entry, index) => {
+            const timestamp =
+                entry.date ||
+                entry.updatedAt ||
+                entry.recordedAt ||
+                entry.closedAt ||
+                entry.resolvedAt ||
+                entry.createdAt ||
+                null;
+
+            // Use a private grouping key, but preserve the actual timestamp.
+            const groupingKey = timestamp || `missing-${index}`;
+
+            if (!groupedHistory.has(groupingKey)) {
+                groupedHistory.set(groupingKey, {
+                    timestamp,
+                    entries: []
+                });
+            }
+
+            groupedHistory.get(groupingKey).entries.push(entry);
+        });
+
+        return Array.from(groupedHistory.values())
+            .map(group => {
+                const entries = group.entries;
+                const timestamp = group.timestamp;
+
+                const actions = entries.map(entry =>
                     entry.action ||
+                    entry.stage ||
                     entry.proceedingType ||
-                    "Workflow update"
-                )}
-            </strong>
-
-            <p>
-                ${escapeHTML(
-                    entry.note ||
-                    entry.notes ||
-                    entry.summary ||
-                    "No additional note."
-                )}
-            </p>
-
-            <time>
-                ${escapeHTML(
-                    entry.date ||
-                    entry.updatedAt ||
-                    entry.recordedAt ||
                     ""
-                )}
-            </time>
-        </div>
-    `).join("")
-    : `<p class="empty-state">No workflow updates recorded yet.</p>`;
+                );
+
+                let action = "Case progress updated";
+
+                if (actions.some(a => /case closed/i.test(a))) {
+                    action = "Case closed";
+                } else if (actions.some(a => /resolution recorded/i.test(a))) {
+                    action = "Case resolution recorded";
+                } else if (actions.some(a => /proceeding recorded/i.test(a))) {
+                    action = actions.find(a => /proceeding recorded/i.test(a));
+                } else if (actions.some(a => /administrative status updated/i.test(a))) {
+                    action = "Administrative status updated";
+                } else if (actions.some(a => /workflow stage updated|case workflow stage updated/i.test(a))) {
+                    action = "Workflow stage updated";
+                } else if (actions.some(a => /assigned to lupon/i.test(a))) {
+                    action = "Case assigned to Lupon member";
+                }
+
+                const statusEntry = entries.find(entry =>
+                    entry.previousStatus || entry.newStatus
+                );
+
+                const stageEntry = entries.find(entry =>
+                    entry.previousStage ||
+                    entry.fromStage ||
+                    entry.newStage ||
+                    entry.toStage
+                );
+
+                const previousStatus = statusEntry?.previousStatus;
+                const newStatus = statusEntry?.newStatus;
+
+                const previousStage =
+                    stageEntry?.previousStage ||
+                    stageEntry?.fromStage;
+
+                const newStage =
+                    stageEntry?.newStage ||
+                    stageEntry?.toStage ||
+                    stageEntry?.stage;
+
+                const notes = [...new Set(
+                    entries
+                        .map(entry =>
+                            entry.note ||
+                            entry.notes ||
+                            entry.summary ||
+                            ""
+                        )
+                        .filter(Boolean)
+                )];
+
+                const users = [...new Set(
+                    entries
+                        .map(entry =>
+                            entry.updatedBy ||
+                            entry.recordedBy ||
+                            entry.closedBy ||
+                            entry.resolvedBy ||
+                            ""
+                        )
+                        .filter(Boolean)
+                )];
+
+                const statusChangeHTML =
+                    previousStatus || newStatus
+                        ? `
+                            <p>
+                                <strong>Administrative Status:</strong>
+                                ${escapeHTML(previousStatus || "Not recorded")}
+                                →
+                                ${escapeHTML(newStatus || "Not recorded")}
+                            </p>
+                        `
+                        : "";
+
+                const stageChangeHTML =
+                    previousStage || newStage
+                        ? `
+                            <p>
+                                <strong>Workflow Stage:</strong>
+                                ${escapeHTML(previousStage || "Not recorded")}
+                                →
+                                ${escapeHTML(newStage || "Not recorded")}
+                            </p>
+                        `
+                        : "";
+
+                const notesHTML = notes.map(note => `
+                    <p>
+                        <strong>Notes:</strong>
+                        ${escapeHTML(note)}
+                    </p>
+                `).join("");
+
+                const usersHTML = users.length
+                    ? `
+                        <p>
+                            <strong>Updated by:</strong>
+                            ${escapeHTML(users.join(", "))}
+                        </p>
+                    `
+                    : "";
+
+                const timestampHTML = timestamp
+                    ? `
+                        <time>
+                            ${escapeHTML(timestamp)}
+                        </time>
+                    `
+                    : "";
+
+                return `
+                    <div class="history-item">
+
+                        <strong>
+                            ${escapeHTML(action)}
+                        </strong>
+
+                        ${statusChangeHTML}
+
+                        ${stageChangeHTML}
+
+                        ${notesHTML}
+
+                        ${usersHTML}
+
+                        ${timestampHTML}
+
+                    </div>
+                `;
+            })
+            .join("");
+    })()
+    : `
+        <p class="empty-state">
+            No workflow updates recorded yet.
+        </p>
+    `;
+
+
 
     
 const proceedingsHTML = proceedings.length > 0
