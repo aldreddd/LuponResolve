@@ -14,6 +14,12 @@
 
     <link rel="stylesheet" href="css/lupon.css">
     <style>
+        html,
+        body,
+        .lupon-main {
+            overflow-anchor: none;
+        }
+
         body,
         button,
         input,
@@ -21,6 +27,437 @@
         textarea,
         h1, h2, h3, h4, h5, h6 {
             font-family: "Questrial", "Segoe UI", system-ui, sans-serif !important;
+        }
+
+        /* ==========================================================
+           SIDEBAR — MATCHING ADMIN, SECRETARY & WORKFLOW THEME
+        ========================================================== */
+        .lupon-sidebar {
+            position: fixed !important;
+            inset: 0 auto 0 0 !important;
+            z-index: 100 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            width: 264px !important;
+            height: 100vh !important;
+            padding: 24px 18px 18px !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            background: #0a1a3a !important;
+            color: #ffffff !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+        }
+
+        .lupon-sidebar .lupon-brand {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            min-height: 58px !important;
+            margin-bottom: 36px !important;
+            padding: 4px 8px !important;
+            border-bottom: none !important;
+        }
+
+        .lupon-sidebar .brand-icon {
+            display: grid !important;
+            flex-shrink: 0 !important;
+            place-items: center !important;
+            width: 43px !important;
+            height: 43px !important;
+            color: #0a1a3a !important;
+            background: #d9b75e !important;
+            border-radius: 12px !important;
+            font-size: 19px !important;
+            font-weight: 800 !important;
+            box-shadow: none !important;
+        }
+
+        .lupon-sidebar .lupon-brand h2 {
+            margin: 0 !important;
+            color: #ffffff !important;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+        }
+
+        .lupon-sidebar .lupon-brand p,
+        .lupon-sidebar .lupon-brand span {
+            margin: 2px 0 0 !important;
+            color: #aebbd1 !important;
+            font-size: 10px !important;
+            letter-spacing: 1.2px !important;
+            text-transform: uppercase !important;
+        }
+
+        .lupon-sidebar .sidebar-heading {
+            margin: 0 10px 12px !important;
+            color: #8191ac !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1.4px !important;
+            text-transform: uppercase !important;
+        }
+
+        .lupon-sidebar .lupon-navigation {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 5px !important;
+            padding: 0 !important;
+        }
+
+        .lupon-sidebar .lupon-nav-link {
+            position: relative !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            min-height: 45px !important;
+            margin: 0 !important;
+            padding: 11px 13px !important;
+            color: #bdc8d9 !important;
+            background: transparent !important;
+            border: 1px solid transparent !important;
+            border-radius: 10px !important;
+            text-decoration: none !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            transition:
+                color 180ms ease,
+                background 180ms ease,
+                border-color 180ms ease !important;
+        }
+
+        .lupon-sidebar .lupon-nav-link .nav-icon {
+            display: grid !important;
+            flex-shrink: 0 !important;
+            place-items: center !important;
+            width: 21px !important;
+            height: 21px !important;
+            color: inherit !important;
+            font-size: 17px !important;
+        }
+
+        .lupon-sidebar .lupon-nav-link:hover {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .lupon-sidebar .lupon-nav-link.active {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.12) !important;
+            border-color: rgba(217, 183, 94, 0.25) !important;
+            font-weight: 700 !important;
+        }
+
+        .lupon-sidebar .lupon-nav-link.active::before {
+            position: absolute !important;
+            top: 10px !important;
+            bottom: 10px !important;
+            left: -1px !important;
+            width: 3px !important;
+            background: #d9b75e !important;
+            border-radius: 0 4px 4px 0 !important;
+            content: "" !important;
+        }
+
+        .lupon-sidebar .lupon-nav-link:focus-visible {
+            outline: 2px solid #d9b75e !important;
+            outline-offset: 2px !important;
+        }
+
+        .lupon-sidebar .sidebar-footer-wrap {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+            margin-top: auto !important;
+            padding-top: 24px !important;
+        }
+
+        .lupon-sidebar .sidebar-footer {
+            display: flex !important;
+            align-items: center !important;
+            gap: 11px !important;
+            margin: 0 !important;
+            padding: 13px 10px !important;
+            background: transparent !important;
+            border: none !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 0 !important;
+        }
+
+        .lupon-sidebar .sidebar-avatar {
+            display: grid !important;
+            flex-shrink: 0 !important;
+            place-items: center !important;
+            width: 38px !important;
+            height: 38px !important;
+            color: #0a1a3a !important;
+            background: #d9b75e !important;
+            border-radius: 50% !important;
+            font-size: 13px !important;
+            font-weight: 800 !important;
+        }
+
+        .lupon-sidebar .profile-details {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .lupon-sidebar .sidebar-footer p,
+        .lupon-sidebar .sidebar-footer strong {
+            display: block !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+            color: #ffffff !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+        }
+
+        .lupon-sidebar .sidebar-footer small {
+            display: block !important;
+            color: #aebbd1 !important;
+            font-size: 11px !important;
+        }
+
+        .lupon-sidebar .logout-button {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 9px !important;
+            width: 100% !important;
+            min-height: 42px !important;
+            margin: 0 !important;
+            padding: 10px 14px !important;
+            color: #f4c5c5 !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 9px !important;
+            font-family: inherit !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: 180ms ease !important;
+        }
+
+        .lupon-sidebar .logout-button:hover {
+            color: #ffffff !important;
+            background: rgba(194, 65, 65, 0.25) !important;
+            border-color: rgba(255, 130, 130, 0.3) !important;
+        }
+
+        .lupon-sidebar .logout-button:active {
+            transform: translateY(1px);
+        }
+
+        .lupon-sidebar .logout-button:focus-visible {
+            outline: 2px solid #e0bd6a !important;
+            outline-offset: 2px !important;
+        }
+
+        /* ==========================================================
+           MAIN CONTENT OFFSET + FLOATING TOP BANNER
+        ========================================================== */
+        .lupon-main {
+            margin-left: 264px !important;
+            width: calc(100% - 264px) !important;
+            padding: 20px 34px 28px !important;
+        }
+
+        .lupon-main .lupon-header {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 20px !important;
+            width: 100% !important;
+            min-height: 88px !important;
+            margin-bottom: 28px !important;
+            padding: 20px 26px !important;
+
+            background: rgba(10, 26, 58, 0.94) !important;
+            backdrop-filter: blur(18px) saturate(145%) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            border-bottom-color: rgba(224, 189, 106, 0.35) !important;
+            border-radius: 16px !important;
+
+            box-shadow:
+                0 8px 30px rgba(7, 19, 41, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .lupon-main .lupon-header .eyebrow {
+            display: block !important;
+            margin: 0 0 4px !important;
+            color: #d9b75e !important;
+            font-size: 10px !important;
+            font-weight: 800 !important;
+            letter-spacing: 1.5px !important;
+            text-transform: uppercase !important;
+        }
+
+        .lupon-main .lupon-header h1 {
+            margin: 0 !important;
+            color: #ffffff !important;
+            font-size: clamp(23px, 2.5vw, 31px) !important;
+            font-weight: 700 !important;
+            line-height: 1.25 !important;
+        }
+
+        .lupon-main .lupon-header .subtitle {
+            margin: 6px 0 0 !important;
+            color: rgba(255, 255, 255, 0.78) !important;
+            font-size: 13px !important;
+        }
+
+        .lupon-topbar-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            color: #a7f3d0;
+            background: rgba(22, 132, 91, 0.25);
+            border: 1px solid rgba(167, 243, 208, 0.28);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .lupon-topbar-status .online-dot {
+            width: 7px;
+            height: 7px;
+            background: #34d399;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 1100px) {
+            .lupon-sidebar {
+                width: 230px !important;
+            }
+
+            .lupon-main {
+                margin-left: 230px !important;
+                width: calc(100% - 230px) !important;
+                padding-left: 23px !important;
+                padding-right: 23px !important;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .lupon-sidebar {
+                position: relative !important;
+                inset: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                padding: 13px 15px !important;
+                overflow: visible !important;
+                border-right: none !important;
+                border-bottom: 3px solid #d9b75e !important;
+            }
+
+            .lupon-sidebar .lupon-brand {
+                min-height: 45px !important;
+                margin-bottom: 13px !important;
+                padding: 0 3px !important;
+            }
+
+            .lupon-sidebar .brand-icon {
+                width: 37px !important;
+                height: 37px !important;
+                border-radius: 10px !important;
+                font-size: 16px !important;
+            }
+
+            .lupon-sidebar .lupon-brand h2 {
+                font-size: 17px !important;
+            }
+
+            .lupon-sidebar .sidebar-heading {
+                margin: 0 3px 8px !important;
+                font-size: 9px !important;
+            }
+
+            .lupon-sidebar .lupon-navigation {
+                flex-direction: row !important;
+                gap: 7px !important;
+                padding: 0 0 9px !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                scrollbar-width: thin;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .lupon-sidebar .lupon-nav-link {
+                flex: 0 0 auto !important;
+                min-height: 39px !important;
+                padding: 9px 12px !important;
+                border-radius: 8px !important;
+                font-size: 11px !important;
+                white-space: nowrap !important;
+            }
+
+            .lupon-sidebar .lupon-nav-link.active::before {
+                top: auto !important;
+                right: 10px !important;
+                bottom: -1px !important;
+                left: 10px !important;
+                width: auto !important;
+                height: 3px !important;
+                border-radius: 4px 4px 0 0 !important;
+            }
+
+            .lupon-sidebar .lupon-nav-link .nav-icon {
+                width: 17px !important;
+                height: 17px !important;
+                font-size: 14px !important;
+            }
+
+            .lupon-sidebar .sidebar-footer-wrap {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 10px !important;
+                margin-top: 8px !important;
+                padding-top: 10px !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+            }
+
+            .lupon-sidebar .sidebar-footer {
+                flex: 1 !important;
+                min-width: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+
+            .lupon-sidebar .sidebar-avatar {
+                width: 32px !important;
+                height: 32px !important;
+            }
+
+            .lupon-sidebar .logout-button {
+                width: auto !important;
+                min-height: 36px !important;
+                padding: 8px 12px !important;
+                font-size: 11px !important;
+            }
+
+            .lupon-main {
+                width: 100% !important;
+                margin-left: 0 !important;
+                padding: 16px 18px 24px !important;
+            }
+
+            .lupon-main .lupon-header {
+                align-items: flex-start !important;
+                flex-direction: column !important;
+                gap: 12px !important;
+                min-height: auto !important;
+                padding: 18px 20px !important;
+            }
         }
     </style>
 </head>
@@ -33,17 +470,31 @@
                 <div class="brand-icon">LR</div>
                 <div>
                     <h2>LuponResolve</h2>
-                    <p>Lupon Member Portal</p>
+                    <p>LUPON MEMBER PORTAL</p>
                 </div>
             </div>
 
-            <div class="sidebar-footer">
-                <p>Lupon Member Workspace</p>
-                <small>Prototype version</small>
+            <div class="sidebar-heading">WORKSPACE</div>
+
+            <nav class="lupon-navigation">
+                <a href="lupon.html" class="lupon-nav-link active">
+                    <span class="nav-icon">⚖</span>
+                    Case Proceedings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer-wrap">
+                <div class="sidebar-footer">
+                    <div class="sidebar-avatar">L</div>
+                    <div class="profile-details">
+                        <p>Lupon Member Workspace</p>
+                        <small>Prototype version</small>
+                    </div>
+                </div>
+                <button type="button" class="logout-button" id="logoutButton">
+                    ↪ Log Out
+                </button>
             </div>
-            <button type="button" class="logout-button" id="logoutButton">
-                ↪ Log Out
-            </button>
         </aside>
 
         <main class="lupon-main">
@@ -55,6 +506,10 @@
                     <p class="subtitle">
                         Review complaints and document dispute-resolution proceedings.
                     </p>
+                </div>
+                <div class="lupon-topbar-status">
+                    <span class="online-dot"></span>
+                    <span>Lupon Portal</span>
                 </div>
             </header>
 

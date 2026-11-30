@@ -17,13 +17,15 @@
     --lr-surface: #ffffff;
     --lr-soft-blue: #edf3fc;
     --lr-shadow: 0 18px 50px rgba(10, 26, 58, .08);
+
     min-height: 100vh;
     margin: 0;
+    padding-top: 100px;
     background:
         radial-gradient(ellipse at 88% 4%, rgba(224, 189, 106, .13), transparent 28rem),
         var(--lr-page);
     color: var(--lr-ink);
-    font-family: "Public Sans", "Segoe UI", Arial, sans-serif;
+    font-family: "Questrial", "Segoe UI", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -37,34 +39,64 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Header */
-.track-case-page .tracking-header {
-    position: relative;
-    z-index: 2;
-    background: rgba(255, 255, 255, .96);
-    border-bottom: 1px solid rgba(220, 228, 239, .9);
-    box-shadow: 0 4px 18px rgba(10, 26, 58, .035);
-}
+/* =========================================================
+   FLOATING GLASS NAVBAR (ALIGNED TO 860PX CONTAINER)
+========================================================= */
 
-.track-case-page .header-inner {
-    width: min(100% - 64px, 1180px);
-    min-height: 78px;
-    margin: 0 auto;
+.track-case-page .tracking-header {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    width: min(860px, calc(100% - 64px));
+    min-height: 74px;
+    margin: 0;
+    padding: 0 26px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
+
+    background: rgba(10, 26, 58, 0.92);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom-color: rgba(224, 189, 106, 0.35);
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 30px rgba(7, 19, 41, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        backdrop-filter 0.3s ease;
+}
+
+.track-case-page .tracking-header.scrolled {
+    background: rgba(10, 26, 58, 0.68);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 28px rgba(7, 19, 41, 0.10);
 }
 
 .track-case-page .brand {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    color: var(--lr-navy);
+    color: #ffffff;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 1.08rem;
     font-weight: 800;
-    letter-spacing: -.45px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
 }
 
 .track-case-page .brand-mark {
@@ -73,36 +105,38 @@
     display: grid;
     place-items: center;
     flex: 0 0 42px;
-    border: 1px solid rgba(224, 189, 106, .55);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 12px;
-    background: linear-gradient(145deg, var(--lr-navy), #173c72);
-    color: #fff;
-    box-shadow: 0 5px 12px rgba(10, 26, 58, .15);
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: .7px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: inset 0 -4px 0 var(--lr-gold);
+    color: var(--lr-navy);
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: 0;
 }
 
 .track-case-page .back-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 42px;
-    padding: 9px 14px;
-    border: 1px solid var(--lr-border);
-    border-radius: 9px;
-    color: var(--lr-navy-2);
-    background: #fff;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 17px;
+    border: 1px solid rgba(224, 189, 106, 0.7);
+    border-radius: 7px;
+    background: rgba(224, 189, 106, 0.95);
+    color: var(--lr-navy);
     text-decoration: none;
-    font-size: 13px;
+    font-size: .84rem;
     font-weight: 700;
-    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    white-space: nowrap;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
 
 .track-case-page .back-link:hover {
-    border-color: #b7c7dd;
-    background: #f8faff;
+    border-color: #f0d58e;
+    background: #f0d58e;
+    color: var(--lr-navy);
     transform: translateY(-1px);
 }
 
@@ -110,7 +144,7 @@
 .track-case-page .tracking-main {
     width: min(100% - 64px, 860px);
     margin: 0 auto;
-    padding: 58px 0 72px;
+    padding: 24px 0 72px;
 }
 
 .track-case-page .page-heading {
@@ -157,7 +191,7 @@
     z-index: 1;
     margin: 0 0 12px;
     color: #fff;
-    font-family: "Source Serif 4", Georgia, serif;
+    font-family: "Questrial", "Segoe UI", system-ui, sans-serif;
     font-size: clamp(32px, 5vw, 43px);
     font-weight: 700;
     letter-spacing: -.8px;
@@ -548,14 +582,20 @@
 }
 
 /* Tablet */
-@media (max-width: 760px) {
-    .track-case-page .header-inner {
-        width: min(100% - 40px, 1180px);
+@media (max-width: 900px) {
+    .track-case-page {
+        padding-top: 96px;
+    }
+
+    .track-case-page .tracking-header {
+        width: min(860px, calc(100% - 40px));
+        min-height: 70px;
+        padding: 0 20px;
     }
 
     .track-case-page .tracking-main {
         width: min(100% - 40px, 860px);
-        padding: 38px 0 52px;
+        padding: 20px 0 52px;
     }
 
     .track-case-page .page-heading {
@@ -569,36 +609,42 @@
 }
 
 /* Phones */
-@media (max-width: 560px) {
-    .track-case-page .header-inner {
-        width: calc(100% - 32px);
+@media (max-width: 640px) {
+    .track-case-page {
+        padding-top: 90px;
+    }
+
+    .track-case-page .tracking-header {
+        top: 10px;
+        width: calc(100% - 30px);
         min-height: 66px;
+        padding: 9px 14px;
         gap: 10px;
+        border-radius: 14px;
     }
 
     .track-case-page .brand {
         gap: 9px;
-        font-size: 15px;
+        font-size: .96rem;
     }
 
     .track-case-page .brand-mark {
-        width: 36px;
-        height: 36px;
-        flex-basis: 36px;
+        width: 37px;
+        height: 37px;
+        flex-basis: 37px;
         border-radius: 10px;
-        font-size: 11px;
     }
 
     .track-case-page .back-link {
         min-height: 38px;
-        padding: 8px 10px;
-        font-size: 11px;
+        padding: 0 12px;
+        font-size: .78rem;
         white-space: nowrap;
     }
 
     .track-case-page .tracking-main {
         width: calc(100% - 30px);
-        padding: 25px 0 36px;
+        padding: 16px 0 36px;
     }
 
     .track-case-page .page-heading {
@@ -731,18 +777,24 @@
 }
 
 /* Narrow phones */
-@media (max-width: 360px) {
-    .track-case-page .header-inner {
-        width: calc(100% - 24px);
+@media (max-width: 380px) {
+    .track-case-page {
+        padding-top: 86px;
+    }
+
+    .track-case-page .tracking-header {
+        top: 10px;
+        width: calc(100% - 22px);
+        padding: 8px 11px;
     }
 
     .track-case-page .brand {
-        font-size: 13px;
+        font-size: .9rem;
     }
 
     .track-case-page .back-link {
-        padding: 7px 8px;
-        font-size: 10px;
+        padding: 0 10px;
+        font-size: .74rem;
     }
 
     .track-case-page .tracking-main {
@@ -769,7 +821,12 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
     }
+
+    .track-case-page .tracking-header {
+        transition: none;
+    }
 }
+
 /* =========================================
    OFFICIAL BARANGAY TRACKING FOOTER
 ========================================= */
@@ -819,7 +876,7 @@
 .track-case-page .home-footer .footer-organization {
     margin-bottom: 3px;
     color: #fff;
-    font-family: "Source Serif 4", Georgia, serif;
+    font-family: "Questrial", "Segoe UI", system-ui, sans-serif;
     font-size: 19px;
     font-weight: 600;
 }
