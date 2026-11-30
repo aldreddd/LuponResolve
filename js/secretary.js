@@ -124,6 +124,8 @@ async function loadCases() {
 
         secretaryNotes: item.secretaryNotes || "",
 
+        submittedAt: item.createdAt,
+
         dateSubmitted: item.createdAt
             ? new Date(
                 item.createdAt.replace(" ", "T")
@@ -315,9 +317,15 @@ function renderStatistics() {
 
 // 8. DISPLAY RECENT COMPLAINTS
 
+// 8. DISPLAY RECENT COMPLAINTS
+
 function renderRecentComplaints() {
 
-    const recentCases = [...cases].reverse().slice(0, 5);
+    const recentCases = [...cases]
+        .sort((a, b) => {
+            return new Date(b.submittedAt) - new Date(a.submittedAt);
+        })
+        .slice(0, 5);
 
     if (recentCases.length === 0) {
 
