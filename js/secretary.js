@@ -398,7 +398,12 @@ function renderComplaintTable() {
 
     const selectedStatus = statusFilter.value;
 
-    const filteredCases = [...cases].reverse().filter(complaint => {
+    const filteredCases = [...cases]
+        .sort((a, b) => {
+            return Number(b.caseId.replace("LR-", "")) -
+                Number(a.caseId.replace("LR-", ""));
+        })
+        .filter(complaint => {
 
         const matchesSearch = [
 
